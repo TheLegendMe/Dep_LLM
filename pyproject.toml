@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "edgevision"
+version = "0.1.0"
+description = "Edge industrial visual inspection: C++ inference core + Python pipeline + web dashboard"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.26",
+    "opencv-python-headless>=4.9",
+    "onnxruntime>=1.17",
+    "pyyaml>=6.0",
+    "fastapi>=0.110",
+    "uvicorn>=0.29",
+]
+
+[project.optional-dependencies]
+train = ["ultralytics>=8.2", "onnx>=1.16"]
+dev = ["pytest>=8.0", "onnx>=1.16", "httpx>=0.27"]
+
+[project.scripts]
+edgevision = "edgevision.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["edgevision*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

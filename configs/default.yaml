@@ -1,0 +1,28 @@
+# EdgeVision 默认配置
+model:
+  path: models/defect_fp32.onnx
+  input_size: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+judge:
+  ng_classes: []        # 缺陷类别 id 列表; 空 = 任何检测到目标即算缺陷
+  min_area: 0.0         # 最小缺陷面积(原图像素²), 小于此面积忽略
+  max_defect_count: 0   # 单帧允许的最大缺陷数, 超过判 NG
+
+source:
+  type: video           # video | rtsp | camera | dir
+  uri: data/sample.mp4
+  fps_limit: 0.0        # >0 时限制读取帧率
+
+pipeline:
+  queue_size: 2         # 推理队列长度, 满时丢弃最旧帧
+  save_ng: true
+  output_dir: outputs
+
+storage:
+  db_path: outputs/records.db
+
+web:
+  host: 127.0.0.1
+  port: 8000

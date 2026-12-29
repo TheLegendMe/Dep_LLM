@@ -1,0 +1,28 @@
+# NEU-DET 验证集离线检测示例
+model:
+  path: models/defect_fp32.onnx
+  input_size: 640
+  conf_threshold: 0.25
+  iou_threshold: 0.45
+
+judge:
+  ng_classes: []        # 空 = 任何检测到的缺陷都算 NG
+  min_area: 0.0
+  max_defect_count: 0
+
+source:
+  type: dir
+  uri: data/neu_det/test/images
+  fps_limit: 0.0
+
+pipeline:
+  queue_size: 256       # 离线目录模式调大, 避免丢帧
+  save_ng: true
+  output_dir: outputs/neu_det
+
+storage:
+  db_path: outputs/neu_det/records.db
+
+web:
+  host: 127.0.0.1
+  port: 8000

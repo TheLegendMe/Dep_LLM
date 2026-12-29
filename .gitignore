@@ -1,0 +1,14 @@
+.venv/
+__pycache__/
+*.pyc
+*.egg-info/
+.pytest_cache/
+build/
+cpp/build/
+
+# 模型权重与运行产物不入库
+models/
+outputs/
+data/
+runs/
+*.pt
