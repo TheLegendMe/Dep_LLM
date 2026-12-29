@@ -13,6 +13,7 @@ class ModelConfig:
     input_size: int = 640
     conf_threshold: float = 0.25
     iou_threshold: float = 0.45
+    class_names: list[str] = field(default_factory=list)
 
 
 @dataclass

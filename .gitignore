@@ -12,3 +12,6 @@ outputs/
 data/
 runs/
 *.pt
+
+# 个人求职材料
+RESUME.md

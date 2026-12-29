@@ -4,6 +4,7 @@ model:
   input_size: 640
   conf_threshold: 0.25
   iou_threshold: 0.45
+  class_names: [crazing, inclusion, patches, pitted_surface, rolled-in_scale, scratches]
 
 judge:
   ng_classes: []        # 空 = 任何检测到的缺陷都算 NG

@@ -18,7 +18,7 @@
   ONNX Runtime 后端，仅依赖 C++17 标准库（ORT 可选）
 - **异步流水线**：采集线程 + 推理线程、有界队列丢最旧帧、P50/P99 延迟统计、
   OK/NG 规则判定（类别 / 面积 / 数量）
-- **应用层**：NG 图落盘、SQLite 记录（WAL）、FastAPI Web 看板、YAML 配置
+- **应用层**：NG 图落盘、SQLite 记录（WAL）、FastAPI Web 看板、Qt 上位机界面（PySide6）、YAML 配置
 - **可复现实测**：NEU-DET 钢材表面缺陷 6 类，ONNX FP32 mAP50 = 0.742，
   INT8 体积 -70% / mAP50 仅 -1.1（数据见 [基准测试](#基准测试)）
 
@@ -63,7 +63,8 @@ edgevision/                 Python 包
   storage/db.py             SQLite 记录(WAL，检测进程与看板可并发读写)
   storage/images.py         NG 图落盘
   web/app.py                FastAPI 良率看板(/api/summary /api/records)
-  cli.py                    edgevision detect | benchmark | serve
+  gui/app.py                Qt 上位机界面(PySide6，实时画面+检测框+OK/NG 统计)
+  cli.py                    edgevision detect | benchmark | serve | gui
 cpp/                        C++ 推理核心
   include/edgevision/
     backend.hpp             InferenceBackend 抽象 —— 换 TensorRT/RKNN 的扩展点
@@ -169,10 +170,19 @@ python scripts/quantize.py --model models/defect_fp32.onnx \
 edgevision --config configs/neu_det.yaml detect        # 离线图片目录检测
 edgevision --config configs/neu_det.yaml benchmark     # 单帧延迟
 edgevision --config configs/neu_det.yaml serve         # http://127.0.0.1:8000
+pip install -e ".[gui]"
+edgevision --config configs/neu_det.yaml gui           # Qt 上位机界面(PySide6)
 ```
 
 > 实时流（video/rtsp/camera）保持 `pipeline.queue_size` 较小，丢最旧帧换低时延；
 > 离线目录模式不希望丢帧时把 `queue_size` 调大（`configs/neu_det.yaml` 已设 256）。
+>
+> `detect` 逐帧打 INFO 日志：判定、缺陷明细（类别/score/面积）、
+> preprocess/infer/postprocess 分段耗时与累计时间，示例如下：
+>
+> ```
+> 10:00:01.234 INFO frame 000003 NG defects=1 [inclusion 0.82 7564px2] pre=6.4ms infer=36.4ms post=0.5ms total=43.6ms t+0.31s
+> ```
 
 ### 5. 延迟基准
 

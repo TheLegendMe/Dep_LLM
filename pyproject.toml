@@ -19,6 +19,7 @@ dependencies = [
 [project.optional-dependencies]
 train = ["ultralytics>=8.2", "onnx>=1.16"]
 dev = ["pytest>=8.0", "onnx>=1.16", "httpx>=0.27"]
+gui = ["PySide6>=6.6"]
 
 [project.scripts]
 edgevision = "edgevision.cli:main"
